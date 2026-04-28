@@ -83,6 +83,33 @@
   text-align: center;
 }
 
+.dashboard-panel {
+  gap: 16px;
+}
+
+.dashboard-message {
+  color: red;
+  font-size: 2em;
+}
+
+.dashboard-score {
+  font-size: 1.25em;
+  color: #222222;
+}
+
+.dashboard-reset {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.dashboard-reset:disabled {
+  opacity: 0.6;
+}
+
 .site-footer {
   width: 100%;
   height: 50px;

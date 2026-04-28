@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
 import Slido from './pages/Slido.jsx'
+import Tetro from './pages/Tetro.jsx'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -249,7 +250,7 @@ function App() {
             />
             <Route
               path="/tetro"
-              element={<Page title="Tetro" description="Main body area for the Tetro screen." />}
+              element={<Tetro onWin={incrementWins} />}
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

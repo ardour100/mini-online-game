@@ -10,6 +10,16 @@ const NAV_ITEMS = [
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
 ]
 
+const BLANKO_STRINGS = [
+  'the fat cats',
+  'larger frogs',
+  'banana cakes',
+  'unsw vs usyd',
+  'french toast',
+  'hawaii pizza',
+  'barack obama',
+]
+
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
 const SCORE_URL = 'https://cgi.cse.unsw.edu.au/~cs6080/raw/data/info.json'
 
@@ -22,6 +32,30 @@ function readStoredWins() {
 
   const parsedWins = Number(storedWins)
   return Number.isFinite(parsedWins) ? parsedWins : null
+}
+
+function createBlankoRound() {
+  const answer = BLANKO_STRINGS[Math.floor(Math.random() * BLANKO_STRINGS.length)]
+  const letters = answer.split('')
+  const fillableIndexes = letters
+    .map((character, index) => (character === ' ' ? null : index))
+    .filter((index) => index !== null)
+  const hiddenIndexes = []
+
+  while (hiddenIndexes.length < 3) {
+    const candidateIndex =
+      fillableIndexes[Math.floor(Math.random() * fillableIndexes.length)]
+
+    if (!hiddenIndexes.includes(candidateIndex)) {
+      hiddenIndexes.push(candidateIndex)
+    }
+  }
+
+  return {
+    answer,
+    hiddenIndexes,
+    guesses: Object.fromEntries(hiddenIndexes.map((index) => [index, ''])),
+  }
 }
 
 function Dashboard({ wins, isLoading, onReset }) {
@@ -41,6 +75,87 @@ function Dashboard({ wins, isLoading, onReset }) {
           (reset)
         </button>
       </p>
+    </section>
+  )
+}
+
+function Blanko({ onWin }) {
+  const [round, setRound] = useState(() => createBlankoRound())
+
+  function resetRound() {
+    setRound(createBlankoRound())
+  }
+
+  function handleGuessChange(index, value) {
+    const nextCharacter = value.slice(-1)
+
+    setRound((currentRound) => {
+      const nextGuesses = {
+        ...currentRound.guesses,
+        [index]: nextCharacter,
+      }
+
+      const nextRound = {
+        ...currentRound,
+        guesses: nextGuesses,
+      }
+
+      const allFilled = currentRound.hiddenIndexes.every(
+        (hiddenIndex) => nextGuesses[hiddenIndex] !== ''
+      )
+
+      if (!allFilled) {
+        return nextRound
+      }
+
+      const isCorrect = currentRound.hiddenIndexes.every(
+        (hiddenIndex) =>
+          nextGuesses[hiddenIndex].toLowerCase() ===
+          currentRound.answer[hiddenIndex].toLowerCase()
+      )
+
+      if (!isCorrect) {
+        return nextRound
+      }
+
+      window.setTimeout(() => {
+        alert('Correct!')
+        onWin()
+        resetRound()
+      }, 0)
+
+      return nextRound
+    })
+  }
+
+  return (
+    <section className="page-panel blanko-panel" aria-label="Blanko game">
+      <div className="blanko-row">
+        {round.answer.split('').map((character, index) => {
+          const isHidden = round.hiddenIndexes.includes(index)
+
+          return (
+            <div key={`${round.answer}-${index}`} className="blanko-cell">
+              {isHidden ? (
+                <input
+                  type="text"
+                  value={round.guesses[index]}
+                  onChange={(event) => handleGuessChange(index, event.target.value)}
+                  className="blanko-input"
+                  maxLength={1}
+                  aria-label={`Blanko letter ${index + 1}`}
+                />
+              ) : (
+                <span className="blanko-character">{character}</span>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <button type="button" className="blanko-reset" onClick={resetRound}>
+        Reset
+      </button>
     </section>
   )
 }
@@ -76,6 +191,14 @@ function App() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  function incrementWins() {
+    setWins((currentWins) => {
+      const nextWins = (currentWins ?? 0) + 1
+      window.localStorage.setItem(SCORE_STORAGE_KEY, String(nextWins))
+      return nextWins
+    })
   }
 
   useEffect(() => {
@@ -118,10 +241,7 @@ function App() {
               path="/"
               element={<Dashboard wins={wins} isLoading={isLoading} onReset={loadScore} />}
             />
-            <Route
-              path="/blanko"
-              element={<Page title="Blanko" description="Main body area for the Blanko screen." />}
-            />
+            <Route path="/blanko" element={<Blanko onWin={incrementWins} />} />
             <Route
               path="/slido"
               element={<Page title="Slido" description="Main body area for the Slido screen." />}

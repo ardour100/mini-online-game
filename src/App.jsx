@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
+import Slido from './pages/Slido.jsx'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -244,7 +245,7 @@ function App() {
             <Route path="/blanko" element={<Blanko onWin={incrementWins} />} />
             <Route
               path="/slido"
-              element={<Page title="Slido" description="Main body area for the Slido screen." />}
+              element={<Slido onWin={incrementWins} />}
             />
             <Route
               path="/tetro"

@@ -293,3 +293,17 @@
     display: inline;
   }
 }
+
+.two048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 4px;
+}
+
+.two048-tile {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #333333;
+  background-color: #f9e3e3;
+}

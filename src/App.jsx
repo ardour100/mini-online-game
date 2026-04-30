@@ -3,6 +3,7 @@ import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
 import Slido from './pages/Slido.jsx'
 import Tetro from './pages/Tetro.jsx'
+import Two048 from './pages/Two048.jsx'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -10,6 +11,7 @@ const NAV_ITEMS = [
   { label: 'Blanko', shortLabel: 'B', path: '/blanko' },
   { label: 'Slido', shortLabel: 'S', path: '/slido' },
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
+  { label: '2048', shortLabel: '2', path: '/2048' },
 ]
 
 const BLANKO_STRINGS = [
@@ -251,6 +253,10 @@ function App() {
             <Route
               path="/tetro"
               element={<Tetro onWin={incrementWins} />}
+            />
+            <Route
+              path="/2048"
+              element={<Two048 onWin={incrementWins} />}
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

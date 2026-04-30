@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 export default function Two048() {
 
-    let array16 = new Array(16).fill(0);
+    const [array16, setArray16] = useState([0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0]);
 
     return (
         <div className="two048-page">
@@ -10,9 +10,9 @@ export default function Two048() {
             <p>Coming soon...</p>
 
             <div className="two048-board">
-                {array16.map((_, index) => {
+                {array16.map((item, index) => {
                     return (
-                        <div key={index} className="two048-tile"></div>
+                        <div key={index} className="two048-tile">{item != 0 ? item : null}</div>
                     )
                 })}
             </div>

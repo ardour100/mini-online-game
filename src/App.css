@@ -306,4 +306,8 @@
   height: 80px;
   border: 1px solid #333333;
   background-color: #f9e3e3;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

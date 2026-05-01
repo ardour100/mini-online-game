@@ -3,6 +3,7 @@ import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
 import Blanko from './pages/Blanko.jsx'
 import CurrencyConverter from './pages/CurrencyConverter.jsx'
+import NumberGuess from './pages/NumberGuess.jsx'
 import Slido from './pages/Slido.jsx'
 import Tetro from './pages/Tetro.jsx'
 import TicTacToe from './pages/TicTacToe.jsx'
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
   { label: 'Tic', shortLabel: 'TTT', path: '/tic-tac-toe' },
   { label: '2048', shortLabel: '2', path: '/2048' },
   { label: 'FX', shortLabel: 'FX', path: '/converter' },
+  { label: 'Guess', shortLabel: 'G', path: '/guess' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -147,6 +149,7 @@ function App() {
               path="/converter"
               element={<CurrencyConverter />}
             />
+            <Route path="/guess" element={<NumberGuess />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

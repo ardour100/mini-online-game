@@ -4,6 +4,7 @@ import heroImg from './assets/hero.png'
 import Blanko from './pages/Blanko.jsx'
 import Slido from './pages/Slido.jsx'
 import Tetro from './pages/Tetro.jsx'
+import TicTacToe from './pages/TicTacToe.jsx'
 import Two048 from './pages/Two048.jsx'
 import './App.css'
 
@@ -12,6 +13,7 @@ const NAV_ITEMS = [
   { label: 'Blanko', shortLabel: 'B', path: '/blanko' },
   { label: 'Slido', shortLabel: 'S', path: '/slido' },
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
+  { label: 'Tic', shortLabel: 'TTT', path: '/tic-tac-toe' },
   { label: '2048', shortLabel: '2', path: '/2048' },
 ]
 
@@ -139,6 +141,10 @@ function App() {
             <Route
               path="/tetro"
               element={<Tetro onWin={incrementWins} />}
+            />
+            <Route
+              path="/tic-tac-toe"
+              element={<TicTacToe onWin={incrementWins} />}
             />
             <Route
               path="/2048"

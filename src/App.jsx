@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
 import Blanko from './pages/Blanko.jsx'
+import CurrencyConverter from './pages/CurrencyConverter.jsx'
 import Slido from './pages/Slido.jsx'
 import Tetro from './pages/Tetro.jsx'
 import TicTacToe from './pages/TicTacToe.jsx'
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
   { label: 'Tic', shortLabel: 'TTT', path: '/tic-tac-toe' },
   { label: '2048', shortLabel: '2', path: '/2048' },
+  { label: 'FX', shortLabel: 'FX', path: '/converter' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -48,15 +50,6 @@ function Dashboard({ wins, isLoading, onReset }) {
           (reset)
         </button>
       </p>
-    </section>
-  )
-}
-
-function Page({ title, description }) {
-  return (
-    <section className="page-panel" aria-labelledby="page-title">
-      <h1 id="page-title">{title}</h1>
-      <p>{description}</p>
     </section>
   )
 }
@@ -149,6 +142,10 @@ function App() {
             <Route
               path="/2048"
               element={<Two048 onWin={incrementWins} />}
+            />
+            <Route
+              path="/converter"
+              element={<CurrencyConverter />}
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
+import Blanko from './pages/Blanko.jsx'
 import Slido from './pages/Slido.jsx'
 import Tetro from './pages/Tetro.jsx'
 import Two048 from './pages/Two048.jsx'
@@ -12,16 +13,6 @@ const NAV_ITEMS = [
   { label: 'Slido', shortLabel: 'S', path: '/slido' },
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
   { label: '2048', shortLabel: '2', path: '/2048' },
-]
-
-const BLANKO_STRINGS = [
-  'the fat cats',
-  'larger frogs',
-  'banana cakes',
-  'unsw vs usyd',
-  'french toast',
-  'hawaii pizza',
-  'barack obama',
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -36,30 +27,6 @@ function readStoredWins() {
 
   const parsedWins = Number(storedWins)
   return Number.isFinite(parsedWins) ? parsedWins : null
-}
-
-function createBlankoRound() {
-  const answer = BLANKO_STRINGS[Math.floor(Math.random() * BLANKO_STRINGS.length)]
-  const letters = answer.split('')
-  const fillableIndexes = letters
-    .map((character, index) => (character === ' ' ? null : index))
-    .filter((index) => index !== null)
-  const hiddenIndexes = []
-
-  while (hiddenIndexes.length < 3) {
-    const candidateIndex =
-      fillableIndexes[Math.floor(Math.random() * fillableIndexes.length)]
-
-    if (!hiddenIndexes.includes(candidateIndex)) {
-      hiddenIndexes.push(candidateIndex)
-    }
-  }
-
-  return {
-    answer,
-    hiddenIndexes,
-    guesses: Object.fromEntries(hiddenIndexes.map((index) => [index, ''])),
-  }
 }
 
 function Dashboard({ wins, isLoading, onReset }) {
@@ -79,87 +46,6 @@ function Dashboard({ wins, isLoading, onReset }) {
           (reset)
         </button>
       </p>
-    </section>
-  )
-}
-
-function Blanko({ onWin }) {
-  const [round, setRound] = useState(() => createBlankoRound())
-
-  function resetRound() {
-    setRound(createBlankoRound())
-  }
-
-  function handleGuessChange(index, value) {
-    const nextCharacter = value.slice(-1)
-
-    setRound((currentRound) => {
-      const nextGuesses = {
-        ...currentRound.guesses,
-        [index]: nextCharacter,
-      }
-
-      const nextRound = {
-        ...currentRound,
-        guesses: nextGuesses,
-      }
-
-      const allFilled = currentRound.hiddenIndexes.every(
-        (hiddenIndex) => nextGuesses[hiddenIndex] !== ''
-      )
-
-      if (!allFilled) {
-        return nextRound
-      }
-
-      const isCorrect = currentRound.hiddenIndexes.every(
-        (hiddenIndex) =>
-          nextGuesses[hiddenIndex].toLowerCase() ===
-          currentRound.answer[hiddenIndex].toLowerCase()
-      )
-
-      if (!isCorrect) {
-        return nextRound
-      }
-
-      window.setTimeout(() => {
-        alert('Correct!')
-        onWin()
-        resetRound()
-      }, 0)
-
-      return nextRound
-    })
-  }
-
-  return (
-    <section className="page-panel blanko-panel" aria-label="Blanko game">
-      <div className="blanko-row">
-        {round.answer.split('').map((character, index) => {
-          const isHidden = round.hiddenIndexes.includes(index)
-
-          return (
-            <div key={`${round.answer}-${index}`} className="blanko-cell">
-              {isHidden ? (
-                <input
-                  type="text"
-                  value={round.guesses[index]}
-                  onChange={(event) => handleGuessChange(index, event.target.value)}
-                  className="blanko-input"
-                  maxLength={1}
-                  aria-label={`Blanko letter ${index + 1}`}
-                />
-              ) : (
-                <span className="blanko-character">{character}</span>
-              )}
-            </div>
-          )
-        })}
-      </div>
-
-      <button type="button" className="blanko-reset" onClick={resetRound}>
-        Reset
-      </button>
     </section>
   )
 }

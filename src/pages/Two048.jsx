@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export default function Two048() {
     const createInitialBoard = () => {
@@ -142,45 +142,51 @@ export default function Two048() {
 
     const [array16, setArray16] = useState(createInitialBoard)
 
-    useEffect(() => {
-        function handleKeyDown(event) {
-            const directionMap = {
-                ArrowLeft: 'left',
-                ArrowRight: 'right',
-                ArrowUp: 'up',
-                ArrowDown: 'down',
-            }
-            const direction = directionMap[event.key]
+    function handleMove(direction) {
+        setArray16((currentBoard) => {
+            const movedBoard = moveBoard(currentBoard, direction)
 
-            if (!direction) {
-                return
+            if (boardsAreEqual(currentBoard, movedBoard)) {
+                return currentBoard
             }
 
-            setArray16((currentBoard) => {
-                const movedBoard = moveBoard(currentBoard, direction)
+            return addRandomTwo(movedBoard)
+        })
+    }
 
-                if (boardsAreEqual(currentBoard, movedBoard)) {
-                    return currentBoard
-                }
+    function handleKeyDown(event) {
+        const directionMap = {
+            ArrowLeft: 'left',
+            ArrowRight: 'right',
+            ArrowUp: 'up',
+            ArrowDown: 'down',
+        }
+        const direction = directionMap[event.key]
 
-                return addRandomTwo(movedBoard)
-            })
+        if (!direction) {
+            return
         }
 
-        window.addEventListener('keydown', handleKeyDown)
-
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown)
-        }
-    }, [])
+        event.preventDefault()
+        handleMove(direction)
+    }
 
     return (
-        <div className="two048-page">
-            <h1>2048</h1>
-            <p>Coming soon...</p>
+        <section className="page-panel two048-panel" aria-labelledby="two048-title">
+            <h1 id="two048-title">2048</h1>
+            <p id="two048-help" className="game-help">
+                Use the arrow keys or the direction buttons to slide the tiles.
+            </p>
 
-            <div className="two048-board">
-                {array16?.map((item, index) => {
+            <div
+                className="two048-board"
+                tabIndex={0}
+                onKeyDown={handleKeyDown}
+                onClick={(event) => event.currentTarget.focus()}
+                aria-label="2048 board"
+                aria-describedby="two048-help"
+            >
+                {array16.map((item, index) => {
                     return (
                         <div
                             key={index}
@@ -189,12 +195,30 @@ export default function Two048() {
                                 backgroundColor: getTileBackgroundColor(item),
                                 color: getTileTextColor(item),
                             }}
+                            aria-label={item === 0 ? 'Empty tile' : `Tile ${item}`}
                         >
                             {item !== 0 ? item : null}
                         </div>
                     )
                 })}
             </div>
-        </div>
+
+            <div className="two048-controls" aria-label="2048 controls">
+                <button type="button" className="two048-button" onClick={() => handleMove('up')}>
+                    Up
+                </button>
+                <div className="two048-controls-row">
+                    <button type="button" className="two048-button" onClick={() => handleMove('left')}>
+                        Left
+                    </button>
+                    <button type="button" className="two048-button" onClick={() => handleMove('down')}>
+                        Down
+                    </button>
+                    <button type="button" className="two048-button" onClick={() => handleMove('right')}>
+                        Right
+                    </button>
+                </div>
+            </div>
+        </section>
     )
 }

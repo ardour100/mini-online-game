@@ -232,6 +232,10 @@ export default function Tetro({ onWin }) {
 
   return (
     <section className="page-panel tetro-panel" aria-label="Tetro game">
+      <p id="tetro-help" className="game-help">
+        Press Start, then use the arrow keys or the buttons to move pieces left and right.
+      </p>
+
       <div
         className="tetro-board"
         tabIndex={0}
@@ -241,6 +245,7 @@ export default function Tetro({ onWin }) {
           activateBoard()
         }}
         aria-label="Tetro board"
+        aria-describedby="tetro-help"
       >
         {renderedRows.flatMap((row, rowIndex) =>
           row.map((cell, columnIndex) => (
@@ -253,6 +258,15 @@ export default function Tetro({ onWin }) {
       </div>
 
       <div className="tetro-controls">
+        <button type="button" className="tetro-reset" onClick={activateBoard}>
+          Start
+        </button>
+        <button type="button" className="tetro-reset" onClick={() => moveHorizontal(-1)}>
+          Left
+        </button>
+        <button type="button" className="tetro-reset" onClick={() => moveHorizontal(1)}>
+          Right
+        </button>
         <button type="button" className="tetro-reset" onClick={resetGame}>
           Reset
         </button>

@@ -60,7 +60,7 @@
 }
 
 .page-layout {
-  min-height: 100vh;
+  min-height: 80vh;
   padding-top: 80px;
   display: flex;
   flex-direction: column;
@@ -305,7 +305,6 @@
   width: 80px;
   height: 80px;
   border: 1px solid #333333;
-  background-color: #f9e3e3;
   font-size: 3rem;
   display: flex;
   justify-content: center;

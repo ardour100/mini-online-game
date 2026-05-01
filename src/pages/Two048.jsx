@@ -34,15 +34,60 @@ export default function Two048() {
         return mergedNumbers
     }
 
-    function moveBoardLeft(board) {
+    function moveRowRight(row) {
+        return moveRowLeft([...row].reverse()).reverse()
+    }
+
+    function moveBoardByRows(board, moveRow) {
         const nextBoard = []
 
         for (let i = 0; i < 16; i += 4) {
             const row = board.slice(i, i + 4)
-            nextBoard.push(...moveRowLeft(row))
+            nextBoard.push(...moveRow(row))
         }
 
         return nextBoard
+    }
+
+    function moveBoardByColumns(board, moveColumn) {
+        const nextBoard = [...board]
+
+        for (let col = 0; col < 4; col += 1) {
+            const column = [
+                board[col],
+                board[col + 4],
+                board[col + 8],
+                board[col + 12],
+            ]
+            const movedColumn = moveColumn(column)
+
+            nextBoard[col] = movedColumn[0]
+            nextBoard[col + 4] = movedColumn[1]
+            nextBoard[col + 8] = movedColumn[2]
+            nextBoard[col + 12] = movedColumn[3]
+        }
+
+        return nextBoard
+    }
+
+    function moveBoard(board, direction) {
+        if (direction === 'left') {
+            return moveBoardByRows(board, moveRowLeft)
+        }
+
+        if (direction === 'right') {
+            return moveBoardByRows(board, moveRowRight)
+        }
+
+        if (direction === 'up') {
+            return moveBoardByColumns(board, moveRowLeft)
+        }
+
+        if (direction === 'down') {
+            return moveBoardByColumns(board, moveRowRight)
+        }
+
+        return board
     }
 
     function boardsAreEqual(firstBoard, secondBoard) {
@@ -69,12 +114,20 @@ export default function Two048() {
 
     useEffect(() => {
         function handleKeyDown(event) {
-            if (event.key !== 'ArrowLeft') {
+            const directionMap = {
+                ArrowLeft: 'left',
+                ArrowRight: 'right',
+                ArrowUp: 'up',
+                ArrowDown: 'down',
+            }
+            const direction = directionMap[event.key]
+
+            if (!direction) {
                 return
             }
 
             setArray16((currentBoard) => {
-                const movedBoard = moveBoardLeft(currentBoard)
+                const movedBoard = moveBoard(currentBoard, direction)
 
                 if (boardsAreEqual(currentBoard, movedBoard)) {
                     return currentBoard

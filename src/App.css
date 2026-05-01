@@ -60,7 +60,7 @@
 }
 
 .page-layout {
-  min-height: 100vh;
+  min-height: 80vh;
   padding-top: 80px;
   display: flex;
   flex-direction: column;
@@ -292,4 +292,21 @@
   .nav-label-short {
     display: inline;
   }
+}
+
+.two048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 4px;
+}
+
+.two048-tile {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #333333;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

@@ -682,3 +682,39 @@
   font: inherit;
   cursor: pointer;
 }
+
+.mathspeed-panel {
+  gap: 14px;
+}
+
+.mathspeed-status,
+.mathspeed-question {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.mathspeed-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mathspeed-form input {
+  width: 150px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #444444;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.mathspeed-form button,
+.mathspeed-reset {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #444444;
+  background-color: #f3f3f3;
+  font: inherit;
+  cursor: pointer;
+}

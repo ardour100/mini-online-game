@@ -4,6 +4,7 @@ import heroImg from './assets/hero.png'
 import Blanko from './pages/Blanko.jsx'
 import CurrencyConverter from './pages/CurrencyConverter.jsx'
 import Gomoku from './pages/Gomoku.jsx'
+import MathSpeed from './pages/MathSpeed.jsx'
 import NumberGuess from './pages/NumberGuess.jsx'
 import Slido from './pages/Slido.jsx'
 import Snake from './pages/Snake.jsx'
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { label: 'Guess', shortLabel: 'G', path: '/guess' },
   { label: 'Gomoku', shortLabel: 'Go', path: '/gomoku' },
   { label: 'Snake', shortLabel: 'Sn', path: '/snake' },
+  { label: 'Math', shortLabel: 'M', path: '/math-speed' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -164,9 +166,10 @@ function App() {
               path="/converter"
               element={<CurrencyConverter />}
             />
-            <Route path="/guess" element={<NumberGuess onWin={addScore} />} />
+            <Route path="/guess" element={<NumberGuess onWin={incrementWins} />} />
             <Route path="/gomoku" element={<Gomoku />} />
             <Route path="/snake" element={<Snake onWin={() => addScore(10)} />} />
+            <Route path="/math-speed" element={<MathSpeed onWin={() => addScore(1)} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

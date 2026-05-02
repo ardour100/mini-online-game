@@ -12,6 +12,7 @@ import Tetro from './pages/Tetro.jsx'
 import Tic2 from './pages/Tic2.jsx'
 import TicTacToe from './pages/TicTacToe.jsx'
 import Two048 from './pages/Two048.jsx'
+import WhackAMole from './pages/WhackAMole.jsx'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { label: 'Gomoku', shortLabel: 'Go', path: '/gomoku' },
   { label: 'Snake', shortLabel: 'Sn', path: '/snake' },
   { label: 'Math', shortLabel: 'M', path: '/math-speed' },
+  { label: 'Mole', shortLabel: 'Mo', path: '/mole' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -170,6 +172,7 @@ function App() {
             <Route path="/gomoku" element={<Gomoku />} />
             <Route path="/snake" element={<Snake onWin={() => addScore(10)} />} />
             <Route path="/math-speed" element={<MathSpeed onWin={() => addScore(1)} />} />
+            <Route path="/mole" element={<WhackAMole />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

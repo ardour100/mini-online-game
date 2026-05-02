@@ -718,3 +718,39 @@
   font: inherit;
   cursor: pointer;
 }
+
+.mole-panel {
+  gap: 14px;
+}
+
+.mole-status {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mole-board {
+  --mole-cell-size: clamp(70px, 18vw, 110px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--mole-cell-size));
+  grid-template-rows: repeat(3, var(--mole-cell-size));
+  gap: 8px;
+}
+
+.mole-cell {
+  border: 1px solid #444444;
+  background-color: #eeeeee;
+  cursor: pointer;
+}
+
+.mole-cell.is-target {
+  background-color: #ef4444;
+}
+
+.mole-reset {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #444444;
+  background-color: #f3f3f3;
+  font: inherit;
+  cursor: pointer;
+}

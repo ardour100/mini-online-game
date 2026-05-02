@@ -754,3 +754,42 @@
   font: inherit;
   cursor: pointer;
 }
+
+.mines-panel {
+  gap: 14px;
+}
+
+.mines-status {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mines-board {
+  --mines-cell-size: clamp(44px, 12vw, 68px);
+  display: grid;
+  grid-template-columns: repeat(5, var(--mines-cell-size));
+  grid-template-rows: repeat(5, var(--mines-cell-size));
+  gap: 4px;
+}
+
+.mines-cell {
+  border: 1px solid #444444;
+  background-color: #d7dee8;
+  color: #111111;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mines-cell.is-revealed {
+  background-color: #ffffff;
+}
+
+.mines-reset {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #444444;
+  background-color: #f3f3f3;
+  font: inherit;
+  cursor: pointer;
+}

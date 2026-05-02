@@ -3,9 +3,12 @@ import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
 import Blanko from './pages/Blanko.jsx'
 import CurrencyConverter from './pages/CurrencyConverter.jsx'
+import Gomoku from './pages/Gomoku.jsx'
 import NumberGuess from './pages/NumberGuess.jsx'
 import Slido from './pages/Slido.jsx'
+import Snake from './pages/Snake.jsx'
 import Tetro from './pages/Tetro.jsx'
+import Tic2 from './pages/Tic2.jsx'
 import TicTacToe from './pages/TicTacToe.jsx'
 import Two048 from './pages/Two048.jsx'
 import './App.css'
@@ -16,9 +19,12 @@ const NAV_ITEMS = [
   { label: 'Slido', shortLabel: 'S', path: '/slido' },
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
   { label: 'Tic', shortLabel: 'TTT', path: '/tic-tac-toe' },
+  { label: 'Tic2', shortLabel: 'T2', path: '/tic2' },
   { label: '2048', shortLabel: '2', path: '/2048' },
   { label: 'FX', shortLabel: 'FX', path: '/converter' },
   { label: 'Guess', shortLabel: 'G', path: '/guess' },
+  { label: 'Gomoku', shortLabel: 'Go', path: '/gomoku' },
+  { label: 'Snake', shortLabel: 'Sn', path: '/snake' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -149,6 +155,7 @@ function App() {
               path="/tic-tac-toe"
               element={<TicTacToe onWin={incrementWins} />}
             />
+            <Route path="/tic2" element={<Tic2 onWin={incrementWins} />} />
             <Route
               path="/2048"
               element={<Two048 onWin={incrementWins} />}
@@ -158,6 +165,8 @@ function App() {
               element={<CurrencyConverter />}
             />
             <Route path="/guess" element={<NumberGuess onWin={addScore} />} />
+            <Route path="/gomoku" element={<Gomoku />} />
+            <Route path="/snake" element={<Snake onWin={() => addScore(10)} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

@@ -576,3 +576,109 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+.gomoku-panel {
+  gap: 16px;
+}
+
+.gomoku-status {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.gomoku-board {
+  --gomoku-cell-size: clamp(18px, 5.6vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(15, var(--gomoku-cell-size));
+  grid-template-rows: repeat(15, var(--gomoku-cell-size));
+  border: 2px solid #6b4f2a;
+  background-color: #d8a95b;
+}
+
+.gomoku-cell {
+  width: var(--gomoku-cell-size);
+  height: var(--gomoku-cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #6b4f2a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gomoku-stone {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+}
+
+.gomoku-stone.is-black {
+  background-color: #111111;
+}
+
+.gomoku-stone.is-white {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px #555555;
+}
+
+.gomoku-reset {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #444444;
+  background-color: #f3f3f3;
+  font: inherit;
+  cursor: pointer;
+}
+
+.snake-panel {
+  gap: 14px;
+}
+
+.snake-status {
+  font-weight: 700;
+}
+
+.snake-board {
+  --snake-cell-size: clamp(44px, 12vw, 68px);
+  display: grid;
+  grid-template-columns: repeat(5, var(--snake-cell-size));
+  grid-template-rows: repeat(5, var(--snake-cell-size));
+  gap: 4px;
+  padding: 4px;
+  background-color: #333333;
+}
+
+.snake-cell {
+  background-color: #f4f4f4;
+}
+
+.snake-cell.is-snake {
+  background-color: #22c55e;
+}
+
+.snake-cell.is-food {
+  background-color: #ef4444;
+}
+
+.snake-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.snake-controls div {
+  display: flex;
+  gap: 8px;
+}
+
+.snake-controls button,
+.snake-reset {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #444444;
+  background-color: #f3f3f3;
+  font: inherit;
+  cursor: pointer;
+}

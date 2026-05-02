@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import heroImg from './assets/hero.png'
+import Blackjack from './pages/Blackjack.jsx'
 import Blanko from './pages/Blanko.jsx'
 import CurrencyConverter from './pages/CurrencyConverter.jsx'
 import Gomoku from './pages/Gomoku.jsx'
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { label: 'Math', shortLabel: 'M', path: '/math-speed' },
   { label: 'Mole', shortLabel: 'Mo', path: '/mole' },
   { label: 'Mines', shortLabel: 'Mi', path: '/mines' },
+  { label: 'Blackjack', shortLabel: 'BJ', path: '/blackjack' },
 ]
 
 const SCORE_STORAGE_KEY = 'mini-online-game-games-won'
@@ -176,6 +178,7 @@ function App() {
             <Route path="/math-speed" element={<MathSpeed onWin={() => addScore(1)} />} />
             <Route path="/mole" element={<WhackAMole />} />
             <Route path="/mines" element={<Minesweeper />} />
+            <Route path="/blackjack" element={<Blackjack />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

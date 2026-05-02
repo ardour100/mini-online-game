@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const BLANKO_STRINGS = [
   'the fat cats',
@@ -36,9 +36,11 @@ function createBlankoRound() {
 
 export default function Blanko({ onWin }) {
   const [round, setRound] = useState(() => createBlankoRound())
+  const [hasWon, setHasWon] = useState(false)
 
   function resetRound() {
     setRound(createBlankoRound())
+    setHasWon(false)
   }
 
   function handleGuessChange(index, value) {
@@ -73,15 +75,23 @@ export default function Blanko({ onWin }) {
         return nextRound
       }
 
-      window.setTimeout(() => {
-        alert('Correct!')
-        onWin()
-        resetRound()
-      }, 0)
+      setHasWon(true)
 
       return nextRound
     })
   }
+
+  useEffect(() => {
+    if (!hasWon) {
+      return
+    }
+
+    window.setTimeout(() => {
+      alert('Correct!')
+      onWin()
+      resetRound()
+    }, 0)
+  }, [hasWon, onWin])
 
   return (
     <section className="page-panel blanko-panel" aria-label="Blanko game">

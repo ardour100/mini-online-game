@@ -88,6 +88,14 @@ function App() {
     })
   }
 
+  function addScore(score) {
+    setWins((currentWins) => {
+      const nextWins = (currentWins ?? 0) + score
+      window.localStorage.setItem(SCORE_STORAGE_KEY, String(nextWins))
+      return nextWins
+    })
+  }
+
   useEffect(() => {
     if (wins !== null || hasInitialized.current) {
       return
@@ -149,7 +157,7 @@ function App() {
               path="/converter"
               element={<CurrencyConverter />}
             />
-            <Route path="/guess" element={<NumberGuess />} />
+            <Route path="/guess" element={<NumberGuess onWin={addScore} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

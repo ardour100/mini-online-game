@@ -27,14 +27,16 @@ function isSolvable(grid) {
 }
 
 function shuffleGrid() {
-  const nextGrid = [...SOLVED_GRID]
+  let nextGrid = [...SOLVED_GRID]
 
-  do {
+  while (isSolved(nextGrid) || !isSolvable(nextGrid)) {
+    nextGrid = [...SOLVED_GRID]
+
     for (let index = nextGrid.length - 1; index > 0; index -= 1) {
       const swapIndex = Math.floor(Math.random() * (index + 1))
       ;[nextGrid[index], nextGrid[swapIndex]] = [nextGrid[swapIndex], nextGrid[index]]
     }
-  } while (isSolved(nextGrid) || !isSolvable(nextGrid))
+  }
 
   return nextGrid
 }
@@ -83,15 +85,13 @@ function getKeyboardMoveIndex(grid, key) {
 }
 
 export default function Slido({ onWin }) {
-  const [grid, setGrid] = useState([])
+  const [grid, setGrid] = useState(() => shuffleGrid())
   const [moveCount, setMoveCount] = useState(0)
-  const [gameStarted, setGameStarted] = useState(false)
   const [gameWon, setGameWon] = useState(false)
 
   const startNewGame = useCallback(() => {
     setGrid(shuffleGrid())
     setMoveCount(0)
-    setGameStarted(true)
     setGameWon(false)
   }, [])
 
@@ -131,22 +131,17 @@ export default function Slido({ onWin }) {
   )
 
   useEffect(() => {
-    startNewGame()
-  }, [startNewGame])
-
-  useEffect(() => {
-    if (!gameStarted || gameWon || grid.length === 0 || !isSolved(grid)) {
+    if (gameWon || grid.length === 0 || !isSolved(grid)) {
       return
     }
 
-    setGameWon(true)
-
     window.setTimeout(() => {
+      setGameWon(true)
       alert('Correct!')
       onWin()
       startNewGame()
     }, 0)
-  }, [gameStarted, gameWon, grid, onWin, startNewGame])
+  }, [gameWon, grid, onWin, startNewGame])
 
   return (
     <section className="page-panel slido-panel" aria-label="Slido game">

@@ -1,96 +1,79 @@
-import { Component } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
-export default class FruitBasketClass extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      basketX: 150,
-      fruits: [],
-      score: 0,
-      gameOver: false,
-      started: false
-    };
-    this.handleKeyDown = this.handleKeyDown.bind(this);
-    this.gameLoop = this.gameLoop.bind(this);
-    this.spawnFruit = this.spawnFruit.bind(this);
-  }
+ export default function FruitBasketClass() {
+  const [basketX, setBasketX] = useState(150);
+  const [fruits, setFruits] = useState([]);
+  const [score, setScore] = useState(0);
+  const [gameOver, setGameOver] = useState(false);
+  const [started, setStarted] = useState(false);
 
-  componentDidMount() {
-    window.addEventListener('keydown', this.handleKeyDown);
-
-    this.spawnInterval = setInterval(this.spawnFruit, 1000);
-    this.gameTicker = setInterval(this.gameLoop, 30);
-  }
-
-  componentWillUnmount() {
-    window.removeEventListener('keydown', this.handleKeyDown);
-    clearInterval(this.spawnInterval);
-    clearInterval(this.gameTicker);
-  }
-
-  // Handle Basket Movement
-  handleKeyDown(e) {
-    if (!this.state.started || this.state.gameOver) return;
+  const handleKeyDown = useCallback((e) => {
+    if (!started || gameOver) return;
 
     if (e.key === 'ArrowLeft') {
-      this.setState(prevState => ({ basketX: Math.max(0, prevState.basketX - 25) }));
+      setBasketX(prevBasketX => Math.max(0, prevBasketX - 25));
     } else if (e.key === 'ArrowRight') {
-      this.setState(prevState => ({ basketX: Math.min(300, prevState.basketX + 25) }));
+      setBasketX(prevBasketX => Math.min(300, prevBasketX + 25));
     }
-  }
+  }, [started, gameOver]);
 
   // Spawn a new fruit every 1 second
-  spawnFruit() {
-    if (!this.state.started || this.state.gameOver) return;
+  const spawnFruit = useCallback(() => {
+    if (!started || gameOver) return;
 
     const colors = ['black', 'red', 'green', 'blue', 'orange'];
     const newFruit = {
       id: Math.random(),
-      x: Math.random() * 80, // Random percentage across the screen
+      x: Math.random() * 80,
       y: 0,
       color: colors[Math.floor(Math.random() * colors.length)]
     };
 
-    this.setState(prevState => ({
-      fruits: [...prevState.fruits, newFruit]
-    }));
-  }
+    setFruits(prevFruits => [...prevFruits, newFruit]);
+  }, [started, gameOver]);
 
   // The 30ms Game Engine (Falling & Collision Check)
-  gameLoop() {
-    if (!this.state.started || this.state.gameOver) return;
+  const gameLoop = useCallback(() => {
+    if (!started || gameOver) return;
 
-    this.setState(prevState => {
-      let score = prevState.score;
-      let gameOver = prevState.gameOver;
+    setFruits(prevFruits => {
+      let nextScore = score;
+      let nextGameOver = gameOver;
 
-      const updatedFruits = prevState.fruits
+      const updatedFruits = prevFruits
         .map(fruit => ({ ...fruit, y: fruit.y + 1 })) // Drop 8px
         .filter(fruit => {
-          // Simple collision math: Does fruit Y hit basket Y range?
-          const hitBasket = fruit.y > 85 && Math.abs((fruit.x * 3.5) - prevState.basketX) < 50;
+          const hitBasket = fruit.y > 85 && Math.abs((fruit.x * 3.5) - basketX) < 50;
 
           if (hitBasket) {
             if (fruit.color === 'black') {
-              gameOver = true;
+              nextGameOver = true;
             } else {
-              score += 2;
+              nextScore += 2;
             }
-            return false; // Remove fruit from screen
+            return false;
           }
-          return fruit.y < 100; // Keep fruit if it hasn't fallen off bottom
+          return fruit.y < 100;
         });
+        if (nextScore !== score) setScore(nextScore);
+        if (nextGameOver !== gameOver) setGameOver(nextGameOver);
 
-      return {
-        fruits: updatedFruits,
-        score,
-        gameOver
-      };
+        return updatedFruits;
     });
-  }
+  }, [started, gameOver, score, basketX]);
 
-  render() {
-    const { basketX, fruits, score, gameOver, started } = this.state;
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+
+    const spawnInterval = setInterval(spawnFruit, 1000);
+    const gameTicker = setInterval(gameLoop, 30);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearInterval(spawnInterval);
+      clearInterval(gameTicker);
+    };
+  }, [handleKeyDown, spawnFruit, gameLoop]);
 
     if (gameOver) {
       return <div className="end-screen">Game Over! Final Score: {score}</div>;
@@ -105,7 +88,7 @@ export default class FruitBasketClass extends Component {
         {!started && (
           <button
             type="button"
-            onClick={() => this.setState({ started: true })}
+            onClick={() => setStarted(true)}
             style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 1 }}
           >
             Start
@@ -143,4 +126,3 @@ export default class FruitBasketClass extends Component {
       </div>
     );
   }
-}

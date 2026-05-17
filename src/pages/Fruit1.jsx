@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 
 export default class FruitBasketClass extends Component {
   constructor(props) {
@@ -60,6 +60,9 @@ export default class FruitBasketClass extends Component {
     if (this.state.gameOver) return;
 
     this.setState(prevState => {
+      let score = prevState.score;
+      let gameOver = prevState.gameOver;
+
       const updatedFruits = prevState.fruits
         .map(fruit => ({ ...fruit, y: fruit.y + 1 })) // Drop 8px
         .filter(fruit => {
@@ -68,16 +71,20 @@ export default class FruitBasketClass extends Component {
 
           if (hitBasket) {
             if (fruit.color === 'black') {
-              this.setState({ gameOver: true });
+              gameOver = true;
             } else {
-              this.setState(s => ({ score: s.score + 2 }));
+              score += 2;
             }
             return false; // Remove fruit from screen
           }
           return fruit.y < 100; // Keep fruit if it hasn't fallen off bottom
         });
 
-      return { fruits: updatedFruits };
+      return {
+        fruits: updatedFruits,
+        score,
+        gameOver
+      };
     });
   }
 

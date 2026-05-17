@@ -15,11 +15,13 @@ import Tic2 from './pages/Tic2.jsx'
 import TicTacToe from './pages/TicTacToe.jsx'
 import Two048 from './pages/Two048.jsx'
 import WhackAMole from './pages/WhackAMole.jsx'
+import Fruit1 from './pages/Fruit1.jsx'
 import './App.css'
 
 const NAV_ITEMS = [
   { label: 'Home', shortLabel: 'H', path: '/' },
   { label: 'Blanko', shortLabel: 'B', path: '/blanko' },
+  { label: 'Fruit1', shortLabel: 'F1', path: '/fruit1' },
   { label: 'Slido', shortLabel: 'S', path: '/slido' },
   { label: 'Tetro', shortLabel: 'T', path: '/tetro' },
   { label: 'Tic', shortLabel: 'TTT', path: '/tic-tac-toe' },
@@ -177,6 +179,7 @@ function App() {
             <Route path="/snake" element={<Snake onWin={() => addScore(10)} />} />
             <Route path="/math-speed" element={<MathSpeed onWin={() => addScore(1)} />} />
             <Route path="/mole" element={<WhackAMole />} />
+            <Route path="/fruit1" element={<Fruit1 />} />
             <Route path="/mines" element={<Minesweeper />} />
             <Route path="/blackjack" element={<Blackjack />} />
             <Route path="*" element={<Navigate to="/" replace />} />

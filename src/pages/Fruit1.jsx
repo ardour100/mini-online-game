@@ -7,7 +7,8 @@ export default class FruitBasketClass extends Component {
       basketX: 150,
       fruits: [],
       score: 0,
-      gameOver: false
+      gameOver: false,
+      started: false
     };
     this.handleKeyDown = this.handleKeyDown.bind(this);
     this.gameLoop = this.gameLoop.bind(this);
@@ -29,7 +30,7 @@ export default class FruitBasketClass extends Component {
 
   // Handle Basket Movement
   handleKeyDown(e) {
-    if (this.state.gameOver) return;
+    if (!this.state.started || this.state.gameOver) return;
 
     if (e.key === 'ArrowLeft') {
       this.setState(prevState => ({ basketX: Math.max(0, prevState.basketX - 25) }));
@@ -40,7 +41,7 @@ export default class FruitBasketClass extends Component {
 
   // Spawn a new fruit every 1 second
   spawnFruit() {
-    if (this.state.gameOver) return;
+    if (!this.state.started || this.state.gameOver) return;
 
     const colors = ['black', 'red', 'green', 'blue', 'orange'];
     const newFruit = {
@@ -57,7 +58,7 @@ export default class FruitBasketClass extends Component {
 
   // The 30ms Game Engine (Falling & Collision Check)
   gameLoop() {
-    if (this.state.gameOver) return;
+    if (!this.state.started || this.state.gameOver) return;
 
     this.setState(prevState => {
       let score = prevState.score;
@@ -89,7 +90,7 @@ export default class FruitBasketClass extends Component {
   }
 
   render() {
-    const { basketX, fruits, score, gameOver } = this.state;
+    const { basketX, fruits, score, gameOver, started } = this.state;
 
     if (gameOver) {
       return <div className="end-screen">Game Over! Final Score: {score}</div>;
@@ -100,6 +101,16 @@ export default class FruitBasketClass extends Component {
         <div className="score-count" style={{ position: 'absolute', top: 10, left: 10 }}>
           Score: {score}
         </div>
+
+        {!started && (
+          <button
+            type="button"
+            onClick={() => this.setState({ started: true })}
+            style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 1 }}
+          >
+            Start
+          </button>
+        )}
 
         {/* Render Fruits */}
         {fruits.map(fruit => (
